@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritesh & Pooja – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5e1426;--gold:#8b4a55;--rose:#a31d3c}
+*{box-sizing:border-box}
+body{margin:0;background:#efe6dc;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+
+/* ---------- one card = one phone screen ---------- */
+.card{position:relative;max-width:480px;margin:0 auto;min-height:100svh;padding:200px 40px 210px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:url(images/bg-top.jpg) top center/100% auto no-repeat,
+             url(images/bg-bottom.jpg) bottom center/100% auto no-repeat,
+             url(images/bg-mid.jpg) center top/100% auto repeat-y}
+
+/* ---------- text styles ---------- */
+h1,h2,h3{font-family:'Cinzel Decorative',Georgia,serif;font-weight:400;margin:.3em 0;letter-spacing:.04em}
+h1{font-size:2.1rem} h2{font-size:1.6rem}
+.sm{font-size:1.05rem;line-height:1.5}
+.gold{color:var(--gold);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase}
+.dev{font-family:'Noto Serif Devanagari',serif;font-size:1.2rem}
+.hint{font-size:.95rem;font-style:italic;color:var(--gold)}
+.nm{font-family:'Great Vibes',cursive;font-size:3rem;line-height:1.1;letter-spacing:0;
+  background:linear-gradient(90deg,#5e1426,#a8334b,#5e1426);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+h1.nm{font-size:3.2rem} .hero .nm{font-size:3.6rem}
+@keyframes shine{to{background-position:-200% 0}}
+.pill{display:inline-block;border:1px solid var(--gold);background:#f6e3e0;border-radius:30px;padding:6px 16px;
+  font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;text-decoration:none}
+
+/* ---------- animations ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:all 1s ease}   /* rise in when card scrolls into view */
+.in .rv{opacity:1;transform:none}
+.w{display:inline-block;margin:0 .15em;opacity:0;transition:opacity .8s}  /* shloka word by word */
+.in .w{opacity:1}
+
+/* ---------- scroll that unrolls ---------- */
+.scroll{width:min(270px,100%);cursor:pointer;margin:20px 0}
+.rod{height:16px;border-radius:8px;background:linear-gradient(#ecd3bd,#8a4a3a,#ecd3bd);box-shadow:0 3px 6px #0003}
+.sheet{background:#fffafb;border:1px solid #e2b8bb;overflow:hidden;max-height:70px;transition:max-height 1.6s ease;padding:0 14px}
+.open .sheet{max-height:420px}
+.mono{font-family:'Cinzel Decorative';font-size:2.6rem;padding:12px 0 4px}
+.reveal{opacity:0;transition:opacity 1.2s .6s} .open .reveal{opacity:1}
+.open .hint.tap{display:none}
+
+/* ---------- countdown ---------- */
+#cdn{display:flex;gap:8px;margin:18px 0}
+#cdn div{background:#fffafb;border:1px solid #e2b8bb;border-radius:12px;padding:10px 6px;min-width:54px}
+#cdn b{display:block;font-family:'Cinzel Decorative';font-size:1.5rem}
+#cdn span{font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+
+/* ---------- photos ---------- */
+.arch{width:210px;aspect-ratio:3/4;border-radius:105px 105px 14px 14px;overflow:hidden;flex:none;margin-bottom:18px;
+  border:4px solid #b5707a;box-shadow:0 0 0 5px #fffafb,0 12px 28px #5e142644}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:top}
+.arch.sm{width:112px;height:150px;margin:0 auto 10px;border-width:3px}
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;width:100%;padding:6px 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.pf{flex:0 0 62%;scroll-snap-align:center;aspect-ratio:3/4;max-height:48svh;object-fit:cover;object-position:top;
+  border-radius:150px 150px 14px 14px;border:4px solid #b5707a;box-shadow:0 0 0 4px #fffafb,0 10px 22px #5e142633;cursor:pointer}
+
+/* ---------- function cards ---------- */
+.fc{flex:0 0 78%;scroll-snap-align:center;background:#fffafb;border:1px solid #e2b8bb;border-radius:14px;padding:26px 16px;cursor:pointer;box-shadow:0 6px 16px #0001}
+.fc h3{font-size:1.15rem}
+.nav{display:flex;gap:14px;align-items:center;margin-top:12px}
+.nav button{width:34px;height:34px;border:1px solid var(--gold);background:none;border-radius:50%;color:var(--ink);cursor:pointer;font-size:1rem}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e2b8bb;margin:0 3px} .dots i.a{background:var(--gold)}
+
+/* ---------- full-screen popups ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;padding:150px 40px 175px;box-shadow:0 0 0 100vmax #000b}
+.modal.show{display:flex}
+.ev{opacity:0} .modal.show .ev{animation:up .8s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#mdc h3{font-size:1.2rem;margin:8px 0 4px}
+#mx,#px{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);background:#fff9ea;color:var(--ink);font-size:1.7rem;cursor:pointer;z-index:5}
+.pm{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:#000d}
+.pm.show{display:flex} .pm img{max-width:100%;max-height:85svh;border-radius:10px}
+
+/* ---------- falling petals + sparkles ---------- */
+.pet{position:fixed;top:-30px;width:14px;height:18px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#e9799a,#b83a60);z-index:60;pointer-events:none}
+#sp{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#sp i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#d9b073;box-shadow:0 0 8px 2px #f0d9a8;animation:float linear infinite}
+@keyframes float{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-105vh);opacity:0}}
+
+/* ---------- music button ---------- */
+#mus{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:#fff9ea;color:var(--ink);font-size:1.25rem;cursor:pointer;box-shadow:0 4px 12px #0003;padding:0;line-height:1}
+#mus:not(.on):not(.off){animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #a31d3c66}100%{box-shadow:0 0 0 16px #a31d3c00}}
+</style>
+</head>
+<body>
+<div id="sp"></div>
+<button id="mus" aria-label="Music">♫</button>
+<audio id="bgm" loop preload="auto" src="images/song.mp3"></audio>   <!-- put your own song here -->
+
+<!-- 1. Ganesh + shloka -->
+<section class="card hero" id="c1">
+  <p class="dev rv" style="font-size:2.4rem;color:var(--rose);margin:0">ॐ</p>
+  <p class="dev rv" style="margin:6px 0 30px">॥ श्री गणेशाय नमः ॥</p>
+  <p class="sm rv" style="letter-spacing:.08em;text-transform:uppercase">You are cordially invited to the wedding of</p>
+  <h1 class="rv nm" style="margin:8px 0 0">Ritesh weds Pooja</h1>
+  <p class="dev sm" id="shloka" style="margin-top:24px;line-height:2"></p>
+  <p class="gold" style="margin-top:30px">Scroll down ↓</p>
+  <p class="hint" style="margin-top:6px;font-size:.85rem">♫ Tap anywhere for soft music</p>
+</section>
+
+<!-- 2. Scroll (tap to open) -->
+<section class="card" id="c2">
+  <p class="gold">Tap the scroll</p>
+  <div class="scroll" id="scr">
+    <div class="rod"></div>
+    <div class="sheet">
+      <div class="mono">R<span style="color:var(--rose)">&amp;</span>P</div>
+      <p class="hint tap">Tap the scroll to open</p>
+      <div class="reveal">
+        <p class="gold">Wedding Invitation</p>
+        <h2 class="nm">Ritesh</h2><div class="gold">and</div><h2 class="nm">Pooja</h2>
+        <p><a class="pill" id="cal" target="_blank" rel="noopener">📅 3rd to 5th March 2027</a></p>
+        <p class="hint" style="font-size:.85rem">Tap the date to add it to your calendar</p>
+        <p class="sm">Dhalari Niwas, Makrena<br>Joginder Nagar, Mandi</p>
+      </div>
+    </div>
+    <div class="rod"></div>
+  </div>
+</section>
+
+<!-- 3. Save the date + live countdown -->
+<section class="card">
+  <p class="gold rv">Save the date</p>
+  <h2 class="rv nm" style="font-size:2.4rem">3rd – 5th March 2027</h2>
+  <div id="cdn"></div>
+  <p class="sm rv">Until we celebrate together</p>
+</section>
+
+<!-- 4. Blessings -->
+<section class="card">
+  <p class="gold rv">With the blessings of</p>
+  <h2 class="rv" style="margin-top:30px">Smt. Nirmla Devi</h2><div class="gold rv">and</div><h2 class="rv">Shri Shobha Ram</h2>
+  <p class="sm rv" style="margin-top:20px">Our beloved grandparents</p>
+</section>
+
+<!-- 5. Families -->
+<section class="card">
+  <div class="arch rv"><img src="images/photo1.jpg" alt="Ritesh and Pooja"></div>
+  <p class="sm rv">Smt. Meena Devi &amp; Shri Tara Chand<br>request the honour of your presence<br>at the wedding of our son</p>
+  <h1 class="rv nm" style="margin-top:20px">Ritesh weds Pooja</h1>
+  <p class="sm rv" style="margin-top:4px">Daughter of Smt. Chandravati &amp; Sh. Kuber Dutt<br>Vill. Mayadhar, P.O. &amp; Teh. Thunag</p>
+</section>
+
+<!-- 6. Photos (swipe, tap to enlarge) -->
+<section class="card">
+  <p class="gold">Together</p>
+  <h2 class="nm" style="font-size:2.6rem">Our Moments</h2>
+  <div class="row" id="prow">
+    <img class="pf" src="images/photo1.jpg" alt=""><img class="pf" src="images/photo2.jpg" alt="">
+    <img class="pf" src="images/photo3.jpg" alt=""><img class="pf" src="images/photo4.jpg" alt="">
+  </div>
+  <p class="hint" style="margin-top:10px">Swipe sideways · tap a photo to open</p>
+</section>
+
+<!-- 7. Celebrations (swipe, tap a card to open). data-ev = [name, time, optional note] -->
+<section class="card">
+  <p class="gold">The celebrations</p>
+  <h2>Join Our Festivities</h2>
+  <div class="row" id="row">
+    <div class="fc" data-d="3" data-ev='[["Haldi · Mehndi · Shanti Havan","10:00 AM onwards"],["Dinner","8:00 PM"]]'>
+      <p class="gold">3rd · March 2027</p><h3>Haldi · Mehndi<br>Shanti Havan</h3>
+      <p class="sm">10:00 AM onwards<br>Dinner – 8:00 PM<br>Dhalari Niwas, Makrena</p></div>
+    <div class="fc" data-d="4" data-ev='[["Sehra Bandi","8:30 to 10:00 AM"],["Baraat Departure","1:00 PM","Baraat proceeds to Vill. Mayadhar, P.O. &amp; Teh. Thunag"]]'>
+      <p class="gold">4th · March 2027</p><h3>Sehra Bandi<br>Baraat Departure</h3>
+      <p class="sm">Sehra Bandi – 8:30 to 10:00 AM<br>Baraat – 1:00 PM<br>Dhalari Niwas, Makrena</p></div>
+    <div class="fc" data-d="5" data-ev='[["Vadhu Pravesh","12:00 PM"],["Dham","1:00 PM"]]'>
+      <p class="gold">5th · March 2027</p><h3>Vadhu Pravesh</h3>
+      <p class="sm">12:00 PM<br>Dham – 1:00 PM<br>Dhalari Niwas, Makrena</p></div>
+  </div>
+  <div class="nav"><button id="pv">‹</button><span class="dots" id="dots"></span><button id="nx">›</button></div>
+  <p class="hint">Swipe sideways · tap a card to open</p>
+</section>
+
+<!-- 8. Special invitation -->
+<section class="card">
+  <p class="gold rv">A special invitation from</p>
+  <h1 class="rv nm" style="margin:10px 0">Shiwani Dhalari</h1>
+  <p class="sm rv">Please join us with your family<br>to bless Ritesh &amp; Pooja<br>and be a part of our happiness.</p>
+  <p class="sm rv" style="margin-top:18px"><i>Your presence will make<br>our celebration truly special.</i></p>
+</section>
+
+<!-- 9. Venue -->
+<section class="card">
+  <p class="gold">The venue</p>
+  <h2>Dhalari Niwas</h2>
+  <p class="sm">Makrena, Joginder Nagar<br>District Mandi, Himachal Pradesh<br>175015</p>
+  <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dhalari+Niwas+Makrena+Joginder+Nagar+Mandi+Himachal+Pradesh+175015">📍 Open in Google Maps</a>
+</section>
+
+<!-- popups -->
+<div class="card modal" id="md"><button id="mx">×</button><div id="mdc"></div></div>
+<div class="pm" id="pm"><button id="px">×</button><img id="pi" alt=""></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const MAPS='https://www.google.com/maps/search/?api=1&query=Dhalari+Niwas+Makrena+Joginder+Nagar+Mandi+Himachal+Pradesh+175015';
+
+// shloka fades in word by word
+$('#shloka').innerHTML="वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
+  .split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*.5}s">${w}</span>`).join('');
+
+// cards animate in when they scroll into view
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.35});
+document.querySelectorAll('.card').forEach(c=>{io.observe(c);c.querySelectorAll('.rv').forEach((r,i)=>r.style.transitionDelay=i*.25+'s')});
+
+// tap scroll -> unroll + petals (about 7 seconds)
+function petals(){for(let i=0;i<45;i++){
+  const p=document.createElement('div');p.className='pet';p.style.left=Math.random()*100+'vw';
+  const y0=Math.random()*innerHeight*.4,dx=(Math.random()-.5)*160;document.body.appendChild(p);
+  p.animate([{transform:`translate(0,${y0}px) rotate(0)`,opacity:1},
+             {transform:`translate(${dx}px,${innerHeight+40}px) rotate(${Math.random()*720}deg)`,opacity:.8}],
+            {duration:5500+Math.random()*1500,delay:Math.random()*1000,easing:'ease-in',fill:'both'}).onfinish=()=>p.remove();}}
+$('#scr').addEventListener('click',function(e){
+  if(e.target.closest('#cal')||this.classList.contains('open'))return;
+  this.classList.add('open');petals();});
+
+// Add to Google Calendar (dates: start / day after end)
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE'
+  +'&text='+encodeURIComponent("Ritesh & Pooja's Wedding")
+  +'&dates=20270303/20270306'
+  +'&location='+encodeURIComponent('Dhalari Niwas, Makrena, Joginder Nagar, Mandi, Himachal Pradesh 175015')
+  +'&details='+encodeURIComponent('Wedding of Ritesh Dhalari and Pooja Thakur');
+
+// swipe row: dots + arrows
+const row=$('#row'),cards=[...row.children],dots=$('#dots'),step=()=>cards[0].offsetWidth+14;
+dots.innerHTML=cards.map(()=>'<i></i>').join('');
+const upd=()=>[...dots.children].forEach((d,k)=>d.className=k==Math.round(row.scrollLeft/step())?'a':'');
+row.addEventListener('scroll',upd);upd();
+$('#nx').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
+$('#pv').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
+
+// tap a function card -> full-screen page with photo, date, timings, Maps, Back
+cards.forEach(c=>c.onclick=()=>{
+  const dn=+c.dataset.d, ev=JSON.parse(c.dataset.ev), wd=new Date(2027,2,dn).toLocaleDateString('en-IN',{weekday:'long'}),
+        photo=document.querySelectorAll('#prow .pf')[[1,0,2][dn-3]].src;      // which photo for 3rd / 4th / 5th
+  $('#mdc').innerHTML=
+    `<div class="arch sm ev"><img src="${photo}" alt=""></div>`+
+    `<div class="nm ev" style="font-size:2.8rem;line-height:1;animation-delay:.1s">${dn}</div>`+
+    `<p class="gold ev" style="animation-delay:.2s;margin:2px 0 6px">${wd} · March 2027</p>`+
+    ev.map((e,i)=>`<div class="ev" style="animation-delay:${.5+i*.15}s"><h3>${e[0]}</h3><span class="pill">${e[1]}</span>${e[2]?`<p class="sm" style="margin:8px 0 0">${e[2]}</p>`:''}</div>`).join('')+
+    `<div class="ev" style="animation-delay:1s;margin-top:14px;display:flex;gap:8px;justify-content:center"><a class="pill" target="_blank" rel="noopener" href="${MAPS}">📍 Google Maps</a><button class="pill" id="bk">← Back</button></div>`;
+  $('#bk').onclick=()=>$('#md').classList.remove('show');
+  $('#md').classList.add('show');
+});
+$('#mx').onclick=()=>$('#md').classList.remove('show');
+
+// tap a photo -> enlarge
+document.querySelectorAll('.pf').forEach(i=>i.onclick=()=>{$('#pi').src=i.src;$('#pm').classList.add('show')});
+$('#pm').onclick=$('#px').onclick=()=>$('#pm').classList.remove('show');
+document.onkeydown=e=>{if(e.key==='Escape'){$('#md').classList.remove('show');$('#pm').classList.remove('show')}};
+
+// live countdown to 3 March 2027
+const T=new Date(2027,2,3,0,0,0);
+function tick(){const d=T-new Date(),c=$('#cdn');
+  if(d<=0){c.innerHTML='<h2 class="nm">The celebrations have begun</h2>';return}
+  c.innerHTML=[[d/864e5,'Days'],[d/36e5%24,'Hours'],[d/6e4%60,'Min'],[d/1e3%60,'Sec']]
+    .map(([n,l])=>`<div><b>${String(Math.floor(n)).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+setInterval(tick,1000);tick();
+
+// background music: starts on the guest's first tap (browsers block sound before that), fades in, loops
+const bgm=$('#bgm'),mus=$('#mus');let userOff=false,busy=false;bgm.volume=0;
+function fade(to){clearInterval(bgm._f);bgm._f=setInterval(()=>{const v=bgm.volume,d=to-v;
+  if(Math.abs(d)<.03){bgm.volume=to;clearInterval(bgm._f);if(!to)bgm.pause()}else bgm.volume=Math.min(1,Math.max(0,v+Math.sign(d)*.03))},100)}
+const EVS=['pointerdown','touchend','click','keydown','scroll'];
+function kick(e){
+  if(userOff||busy||!bgm.paused||(e&&e.target&&e.target.closest&&e.target.closest('#mus')))return;
+  busy=true;
+  bgm.play().then(()=>{mus.className='on';mus.textContent='♫';fade(.45);EVS.forEach(x=>removeEventListener(x,kick))})
+    .catch(()=>{}).finally(()=>busy=false)}
+EVS.forEach(x=>addEventListener(x,kick,{passive:true}));
+mus.onclick=()=>{
+  if(bgm.paused){userOff=false;bgm.play().then(()=>{mus.className='on';mus.textContent='♫';fade(.45)}).catch(()=>{})}
+  else{userOff=true;mus.className='off';mus.textContent='🔇';fade(0);setTimeout(()=>{if(userOff)bgm.pause()},500)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!userOff&&bgm.currentTime>0)bgm.play().catch(()=>{})});
+
+// floating sparkles
+for(let k=0;k<16;k++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';
+  e.style.animationDuration=(8+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';$('#sp').append(e)}
+</script>
+</body>
+</html>
